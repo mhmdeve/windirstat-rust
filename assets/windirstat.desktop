@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=WinDirStat Rust
+Comment=Disk usage analyzer with treemap view
+Exec=windirstat-gui
+Icon=windirstat
+Terminal=false
+Categories=Utility;System;FileTools;

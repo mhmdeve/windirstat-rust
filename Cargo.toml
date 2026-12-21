@@ -1,0 +1,54 @@
+[package]
+name = "windirstat-rust"
+version = "1.0.0"
+edition = "2021"
+license = "Apache-2.0"
+authors = ["Muhammad Hamza Mushtaq (mhmdeve)"]
+description = "Disk usage analyzer with treemap view - clean-room Rust rewrite inspired by WinDirStat (educational)"
+
+[lib]
+name = "windirstat_rust"
+path = "src/lib.rs"
+
+[[bin]]
+name = "windirstat"
+path = "src/main.rs"
+
+[[bin]]
+name = "windirstat-gui"
+path = "src/bin/windirstat-gui.rs"
+required-features = ["gui"]
+
+[features]
+default = ["gui"]
+gui = ["dep:eframe", "dep:rfd"]
+
+[dependencies]
+eframe = { version = "0.29", optional = true }
+rfd = { version = "0.15", optional = true }
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+strip = true
+
+[package.metadata.deb]
+maintainer = "Muhammad Hamza Mushtaq (mhmdeve)"
+copyright = "2026, Muhammad Hamza Mushtaq (mhmdeve)"
+license-file = ["LICENSE", "0"]
+depends = "$auto"
+section = "utils"
+priority = "optional"
+assets = [
+  ["target/release/windirstat-gui", "usr/bin/", "755"],
+  ["target/release/windirstat", "usr/bin/", "755"],
+  ["assets/windirstat.desktop", "usr/share/applications/", "644"],
+  ["assets/icon-256.png", "usr/share/icons/hicolor/256x256/apps/windirstat.png", "644"],
+  ["assets/icon-128.png", "usr/share/icons/hicolor/128x128/apps/windirstat.png", "644"],
+  ["assets/icon-64.png", "usr/share/icons/hicolor/64x64/apps/windirstat.png", "644"],
+  ["README.md", "usr/share/doc/windirstat-rust/", "644"],
+  ["CHANGELOG.md", "usr/share/doc/windirstat-rust/", "644"],
+  ["LICENSE", "usr/share/doc/windirstat-rust/", "644"],
+  ["NOTICE", "usr/share/doc/windirstat-rust/", "644"],
+]
